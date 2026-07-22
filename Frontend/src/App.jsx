@@ -1,17 +1,45 @@
-import { RouterProvider } from "react-router"
-import { router } from "./app.routes.jsx"
-import { AuthProvider } from "./features/auth/auth.context.jsx"
-import { InterviewProvider } from "./features/interview/interview.context.jsx"
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import Report from "./pages/Report";
+
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
+    return (
+        <Routes>
 
-  return (
-    <AuthProvider>
-      <InterviewProvider>
-        <RouterProvider router={router} />
-      </InterviewProvider>
-    </AuthProvider>
-  )
+            {/* Public Routes */}
+            <Route path="/" element={<Navigate to="/login" />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+
+            {/* Protected Routes */}
+            <Route
+                path="/dashboard"
+                element={
+                    <ProtectedRoute>
+                        <Dashboard />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
+                path="/report"
+                element={
+                    <ProtectedRoute>
+                        <Report />
+                    </ProtectedRoute>
+                }
+            />
+
+            {/* Invalid Route */}
+            <Route path="*" element={<Navigate to="/login" />} />
+
+        </Routes>
+    );
 }
 
-export default App
+export default App;
