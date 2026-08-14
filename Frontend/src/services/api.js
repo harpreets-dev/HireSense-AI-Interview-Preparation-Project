@@ -2,20 +2,8 @@ import axios from "axios";
 
 const api = axios.create({
     baseURL: "http://localhost:3000/api",
+    withCredentials: true,
 });
-
-// Attach JWT Token Automatically
-api.interceptors.request.use((config) => {
-
-    const token = localStorage.getItem("token");
-
-    if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-    }
-
-    return config;
-});
-
 
 // =======================
 // Authentication
@@ -29,36 +17,36 @@ export const loginUser = (data) => {
     return api.post("/auth/login", data);
 };
 
+export const logoutUser = () => {
+    return api.post("/auth/logout");
+};
+
+export const getCurrentUser = () => {
+    return api.get("/auth/get-me");
+};
 
 // =======================
 // Interview
 // =======================
 
 export const generateInterview = (formData) => {
-
     return api.post("/interview", formData, {
         headers: {
             "Content-Type": "multipart/form-data",
         },
     });
-
 };
 
+export const getInterviewReport = (id) => {
+    return api.get(`/interview/report/${id}`);
+};
 
-// =======================
-// Resume PDF
-// =======================
+export const getAllInterviewReports = () => {
+    return api.get("/interview");
+};
 
-export const downloadResume = (interviewReportId) => {
-
-    return api.post(
-        `/interview/resume/pdf/${interviewReportId}`,
-        {},
-        {
-            responseType: "blob",
-        }
-    );
-
+export const deleteInterviewReport = (id) => {
+    return api.delete(`/interview/${id}`);
 };
 
 export default api;

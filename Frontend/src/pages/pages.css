@@ -1,0 +1,264 @@
+/* ===========================================
+   COMMON PAGE CONTAINER
+=========================================== */
+
+.page-container {
+    width: min(1100px, 92%);
+    margin: 40px auto;
+}
+
+.page-title {
+    margin-bottom: 30px;
+    color: #111827;
+}
+
+/* ===========================================
+   LOGIN & REGISTER
+=========================================== */
+
+.auth-page {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #f5f7fb;
+}
+
+.auth-card {
+    width: 420px;
+
+    background: white;
+
+    padding: 35px;
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+}
+
+.auth-card h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.auth-card label {
+    font-weight: 600;
+}
+
+.auth-card input {
+    padding: 12px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+}
+
+.auth-card p {
+    margin-top: 20px;
+
+    text-align: center;
+}
+
+/* ===========================================
+   DASHBOARD
+=========================================== */
+
+.dashboard {
+    width: min(950px, 92%);
+    margin: 40px auto;
+}
+
+.dashboard-card {
+    background: white;
+
+    padding: 35px;
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+}
+
+.dashboard-card h1 {
+    margin-bottom: 10px;
+}
+
+.dashboard-subtitle {
+    margin-bottom: 30px;
+
+    color: #6b7280;
+
+    line-height: 1.6;
+}
+
+.dashboard-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.dashboard-card label {
+    font-weight: 600;
+}
+
+.dashboard-card input,
+.dashboard-card textarea {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    resize: vertical;
+}
+
+.dashboard-card hr {
+    margin: 35px 0;
+}
+
+/* ===========================================
+   REPORT
+=========================================== */
+
+.report-page {
+
+    width: min(1100px, 92%);
+
+    margin: 35px auto;
+}
+
+.overview-card {
+
+    background: white;
+
+    padding: 35px;
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.match-score {
+
+    font-size: 3rem;
+
+    font-weight: bold;
+
+    color: #2563eb;
+
+    margin-top: 15px;
+}
+
+.match-text {
+
+    color: #6b7280;
+
+    margin-top: 8px;
+}
+
+.tabs {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 30px;
+}
+
+.report-section {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+/* ===========================================
+   PREVIOUS REPORTS
+=========================================== */
+
+.previous-reports {
+
+    width: min(1100px, 92%);
+
+    margin: 35px auto;
+}
+
+.previous-reports h1 {
+
+    margin-bottom: 30px;
+}
+
+/* ===========================================
+   FORM ELEMENTS
+=========================================== */
+
+.error {
+
+    color: #dc2626;
+
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+/* ===========================================
+   RESPONSIVE
+=========================================== */
+
+@media (max-width:768px){
+
+    .auth-card{
+
+        width:100%;
+
+        padding:25px;
+    }
+
+    .dashboard{
+
+        width:95%;
+    }
+
+    .dashboard-card{
+
+        padding:25px;
+    }
+
+    .report-page{
+
+        width:95%;
+    }
+
+    .page-container{
+
+        width:95%;
+    }
+
+    .tabs{
+
+        justify-content:center;
+    }
+
+}

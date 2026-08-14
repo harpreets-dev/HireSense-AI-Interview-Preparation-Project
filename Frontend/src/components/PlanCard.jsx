@@ -1,3 +1,4 @@
+import "./components.css";
 function PlanCard({ item }) {
 
     return (

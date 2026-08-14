@@ -1,11 +1,10 @@
 import { useState } from "react";
 
 import Navbar from "../components/Navbar";
-import Sidebar from "../components/Sidebar";
-
 import QuestionCard from "../components/QuestionCard";
 import SkillGapCard from "../components/SkillGapCard";
 import PlanCard from "../components/PlanCard";
+import "./pages.css";
 
 import { useInterview } from "../context/InterviewContext";
 
@@ -15,19 +14,20 @@ function Report() {
 
     const [activeTab, setActiveTab] = useState("overview");
 
-    if (!report) {
+    if (!report || !report._id) {
         return (
             <>
                 <Navbar />
 
-                <h2
-                    style={{
-                        textAlign: "center",
-                        marginTop: "50px",
-                    }}
-                >
-                    No Interview Report Found
-                </h2>
+                <div className="empty-report">
+
+                    <h1>No Interview Report Found</h1>
+
+                    <p>
+                        Generate a new interview report from the dashboard.
+                    </p>
+
+                </div>
             </>
         );
     }
@@ -36,59 +36,99 @@ function Report() {
         <>
             <Navbar />
 
-            <div className="report-layout">
+            <div className="report-page">
 
-                <Sidebar />
+                {/* ---------------- Overview Card ---------------- */}
 
-                <main className="report-content">
+                <div className="overview-card">
 
-                    <div className="tabs">
+                    <h1>{report.title}</h1>
 
-                        <button
-                            className={activeTab === "overview" ? "btn" : "btn-secondary"}
-                            onClick={() => setActiveTab("overview")}
-                        >
-                            Overview
-                        </button>
+                    <div className="match-score">
 
-                        <button
-                            className={activeTab === "technical" ? "btn" : "btn-secondary"}
-                            onClick={() => setActiveTab("technical")}
-                        >
-                            Technical
-                        </button>
-
-                        <button
-                            className={activeTab === "behavioral" ? "btn" : "btn-secondary"}
-                            onClick={() => setActiveTab("behavioral")}
-                        >
-                            Behavioral
-                        </button>
-
-                        <button
-                            className={activeTab === "skills" ? "btn" : "btn-secondary"}
-                            onClick={() => setActiveTab("skills")}
-                        >
-                            Skill Gaps
-                        </button>
-
-                        <button
-                            className={activeTab === "plan" ? "btn" : "btn-secondary"}
-                            onClick={() => setActiveTab("plan")}
-                        >
-                            Preparation Plan
-                        </button>
+                        {report.matchScore}%
 
                     </div>
 
+                    <p className="match-text">
+                        AI Match Score
+                    </p>
+
+                </div>
+
+                {/* ---------------- Tabs ---------------- */}
+
+                <div className="tabs">
+
+                    <button
+                        className={activeTab === "overview" ? "btn" : "btn-secondary"}
+                        onClick={() => setActiveTab("overview")}
+                    >
+                        Overview
+                    </button>
+
+                    <button
+                        className={activeTab === "technical" ? "btn" : "btn-secondary"}
+                        onClick={() => setActiveTab("technical")}
+                    >
+                        Technical
+                    </button>
+
+                    <button
+                        className={activeTab === "behavioral" ? "btn" : "btn-secondary"}
+                        onClick={() => setActiveTab("behavioral")}
+                    >
+                        Behavioral
+                    </button>
+
+                    <button
+                        className={activeTab === "skills" ? "btn" : "btn-secondary"}
+                        onClick={() => setActiveTab("skills")}
+                    >
+                        Skill Gaps
+                    </button>
+
+                    <button
+                        className={activeTab === "plan" ? "btn" : "btn-secondary"}
+                        onClick={() => setActiveTab("plan")}
+                    >
+                        Preparation Plan
+                    </button>
+
+                </div>
+
+                {/* ---------------- Content ---------------- */}
+
+                <div className="report-section">
+
                     {activeTab === "overview" && (
+
                         <div className="card">
 
-                            <h1>{report.title}</h1>
+                            <h2>Interview Summary</h2>
 
-                            <h2>Match Score: {report.matchScore}%</h2>
+                            <p>
+
+                                This interview report was generated by HireSense AI
+                                based on your resume, self-description, and the job
+                                description you provided.
+
+                            </p>
+
+                            <br />
+
+                            <h3>Overall Match</h3>
+
+                            <p>
+
+                                Your profile matches approximately
+                                <strong> {report.matchScore}% </strong>
+                                of the job requirements.
+
+                            </p>
 
                         </div>
+
                     )}
 
                     {activeTab === "technical" && (
@@ -96,10 +136,12 @@ function Report() {
                         report.technicalQuestions?.length > 0 ? (
 
                             report.technicalQuestions.map((question, index) => (
+
                                 <QuestionCard
                                     key={index}
                                     question={question}
                                 />
+
                             ))
 
                         ) : (
@@ -115,10 +157,12 @@ function Report() {
                         report.behavioralQuestions?.length > 0 ? (
 
                             report.behavioralQuestions.map((question, index) => (
+
                                 <QuestionCard
                                     key={index}
                                     question={question}
                                 />
+
                             ))
 
                         ) : (
@@ -134,10 +178,12 @@ function Report() {
                         report.skillGaps?.length > 0 ? (
 
                             report.skillGaps.map((skill, index) => (
+
                                 <SkillGapCard
                                     key={index}
                                     skill={skill}
                                 />
+
                             ))
 
                         ) : (
@@ -153,10 +199,12 @@ function Report() {
                         report.preparationPlan?.length > 0 ? (
 
                             report.preparationPlan.map((item, index) => (
+
                                 <PlanCard
                                     key={index}
                                     item={item}
                                 />
+
                             ))
 
                         ) : (
@@ -167,7 +215,7 @@ function Report() {
 
                     )}
 
-                </main>
+                </div>
 
             </div>
 

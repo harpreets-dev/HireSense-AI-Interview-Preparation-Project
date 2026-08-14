@@ -4,6 +4,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Report from "./pages/Report";
+import PreviousReports from "./pages/PreviousReports";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -20,6 +21,7 @@ function App() {
             <Route
                 path="/dashboard"
                 element={
+                    
                     <ProtectedRoute>
                         <Dashboard />
                     </ProtectedRoute>
@@ -31,6 +33,15 @@ function App() {
                 element={
                     <ProtectedRoute>
                         <Report />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
+                path="/reports"
+                element={
+                    <ProtectedRoute>
+                        <PreviousReports />
                     </ProtectedRoute>
                 }
             />

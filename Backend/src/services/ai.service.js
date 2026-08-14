@@ -1,12 +1,13 @@
 const { GoogleGenAI } = require("@google/genai");
 const { z } = require("zod");
-const puppeteer = require("puppeteer");
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_GENAI_API_KEY,
 });
 
-/* --------------------------- ZOD SCHEMAS --------------------------- */
+/* -------------------------------------------------------------------------- */
+/*                               ZOD SCHEMA                                   */
+/* -------------------------------------------------------------------------- */
 
 const interviewReportSchema = z.object({
     title: z.string(),
@@ -32,7 +33,11 @@ const interviewReportSchema = z.object({
     skillGaps: z.array(
         z.object({
             skill: z.string(),
-            severity: z.enum(["low", "medium", "high"]),
+            severity: z.enum([
+                "low",
+                "medium",
+                "high",
+            ]),
         })
     ),
 
@@ -45,11 +50,9 @@ const interviewReportSchema = z.object({
     ),
 });
 
-const resumePdfSchema = z.object({
-    html: z.string(),
-});
-
-/* --------------------------- HELPERS --------------------------- */
+/* -------------------------------------------------------------------------- */
+/*                             HELPER FUNCTION                                */
+/* -------------------------------------------------------------------------- */
 
 function cleanJson(text) {
 
@@ -65,12 +68,20 @@ function cleanJson(text) {
     const start = text.indexOf("{");
     const end = text.lastIndexOf("}");
 
-    if (start === -1 || end === -1) {
-        throw new Error("No JSON object found.\n\n" + text);
+    if (start === -1 || end ===-1) {
+        throw new Error(
+            "No valid JSON object found.\n\n" + text
+        );
     }
 
-    return JSON.parse(text.substring(start, end + 1));
+    return JSON.parse(
+        text.substring(start, end + 1)
+    );
 }
+
+/* -------------------------------------------------------------------------- */
+/*                     GENERATE INTERVIEW REPORT                              */
+/* -------------------------------------------------------------------------- */
 
 async function generateInterviewReport({
     resume,
@@ -164,123 +175,21 @@ ${jobDescription}
 
         return interviewReportSchema.parse(json);
 
-    } catch (err) {
+    } catch (error) {
 
         console.error("Gemini Interview Error");
+        console.error(error);
 
-        console.error(err);
+        throw error;
 
-        throw err;
     }
+
 }
 
-async function generatePdfFromHtml(htmlContent) {
-
-    const browser = await puppeteer.launch({
-        headless: true,
-    });
-
-    const page = await browser.newPage();
-
-    await page.setContent(htmlContent, {
-        waitUntil: "networkidle0",
-    });
-
-    const pdfBuffer = await page.pdf({
-        format: "A4",
-        printBackground: true,
-        margin: {
-            top: "20mm",
-            bottom: "20mm",
-            left: "15mm",
-            right: "15mm",
-        },
-    });
-
-    await browser.close();
-
-    return pdfBuffer;
-}
-
-async function generateResumePdf({
-    resume,
-    selfDescription,
-    jobDescription,
-}) {
-
-    const prompt = `
-You are an expert ATS Resume Writer.
-
-Generate a professional ATS-friendly resume.
-
-Return ONLY a valid JSON object.
-
-DO NOT return markdown.
-DO NOT return explanations.
-
-The JSON MUST have EXACTLY this structure:
-
-{
-    "html":"<html>...</html>"
-}
-
-Requirements:
-
-- Professional modern resume
-- ATS Friendly
-- Highlight relevant skills
-- Tailor resume according to job description
-- Maximum 2 pages
-- Use proper HTML with inline CSS
-- Do NOT use external CSS
-- Return ONLY JSON
-
-Candidate Resume:
-
-${resume || "Not Provided"}
-
-Self Description:
-
-${selfDescription || "Not Provided"}
-
-Job Description:
-
-${jobDescription}
-`;
-
-    try {
-
-        const response = await ai.models.generateContent({
-            model: "gemini-flash-latest",
-            contents: prompt,
-        });
-
-        const text =
-            typeof response.text === "function"
-                ? response.text()
-                : response.text;
-
-        console.log("========= GEMINI RESUME =========");
-        console.log(text);
-        console.log("================================");
-
-        const json = cleanJson(text);
-
-        const validated = resumePdfSchema.parse(json);
-
-        return await generatePdfFromHtml(validated.html);
-
-    } catch (err) {
-
-        console.error("Gemini Resume Error");
-
-        console.error(err);
-
-        throw err;
-    }
-}
+/* -------------------------------------------------------------------------- */
+/*                                  EXPORTS                                   */
+/* -------------------------------------------------------------------------- */
 
 module.exports = {
     generateInterviewReport,
-    generateResumePdf,
 };

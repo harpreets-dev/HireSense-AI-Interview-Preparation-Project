@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import "./pages.css";
 
 import { useAuth } from "../context/AuthContext";
 
@@ -91,7 +92,7 @@ function Login() {
                 <p className="auth-link">
 
                     Don't have an account?
-
+  
                     <Link to="/register">
                         Register
                     </Link>

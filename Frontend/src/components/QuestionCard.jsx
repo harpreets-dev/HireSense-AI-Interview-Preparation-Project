@@ -1,3 +1,4 @@
+import "./components.css";
 import { useState } from "react";
 
 function QuestionCard({ question }) {

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import "./pages.css";
 
 import { registerUser } from "../services/api";
 
@@ -8,7 +9,7 @@ function Register() {
     const navigate = useNavigate();
 
     const [form, setForm] = useState({
-        name: "",
+        username: "",
         email: "",
         password: "",
     });
@@ -17,6 +18,8 @@ function Register() {
     const [error, setError] = useState("");
 
     const handleChange = (e) => {
+
+        setError("");
 
         setForm({
             ...form,
@@ -65,13 +68,14 @@ function Register() {
 
                 <form onSubmit={handleSubmit}>
 
-                    <label>Name</label>
+                    <label>Username</label>
 
                     <input
                         type="text"
-                        name="name"
-                        value={form.name}
+                        name="username"
+                        value={form.username}
                         onChange={handleChange}
+                        placeholder="Enter your username"
                         required
                     />
 
@@ -82,6 +86,7 @@ function Register() {
                         name="email"
                         value={form.email}
                         onChange={handleChange}
+                        placeholder="Enter your email"
                         required
                     />
 
@@ -92,6 +97,7 @@ function Register() {
                         name="password"
                         value={form.password}
                         onChange={handleChange}
+                        placeholder="Enter your password"
                         required
                     />
 
@@ -102,6 +108,7 @@ function Register() {
                     )}
 
                     <button
+                        type="submit"
                         className="btn"
                         disabled={loading}
                     >
@@ -113,13 +120,10 @@ function Register() {
                 </form>
 
                 <p className="auth-link">
-
-                    Already have an account?
-
+                    Already have an account?{" "}
                     <Link to="/login">
                         Login
                     </Link>
-
                 </p>
 
             </div>

@@ -1,3 +1,4 @@
+import "./components.css";
 function SkillGapCard({ skill }) {
 
     const getSeverityColor = (severity) => {

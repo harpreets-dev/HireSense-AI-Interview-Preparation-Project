@@ -1,5 +1,10 @@
 import { createContext, useContext, useState } from "react";
-import { loginUser } from "../services/api";
+
+import {
+    loginUser,
+    logoutUser,
+    getCurrentUser,
+} from "../services/api";
 
 const AuthContext = createContext();
 
@@ -16,13 +21,10 @@ export const AuthProvider = ({ children }) => {
 
             const { data } = await loginUser(formData);
 
-            localStorage.setItem("token", data.token);
-
             setUser(data.user);
 
             return {
                 success: true,
-                data,
             };
 
         } catch (error) {
@@ -30,29 +32,56 @@ export const AuthProvider = ({ children }) => {
             return {
                 success: false,
                 message:
-                    error.response?.data?.message || "Login failed",
+                    error.response?.data?.message ||
+                    "Login failed",
             };
 
         } finally {
+
             setLoading(false);
+
         }
+
     };
 
-    const logout = () => {
+    const checkAuth = async () => {
 
-        localStorage.removeItem("token");
+        try {
 
-        setUser(null);
+            const { data } = await getCurrentUser();
+
+            setUser(data.user);
+
+        } catch {
+
+            setUser(null);
+
+        }
+
+    };
+
+    const logout = async () => {
+
+        try {
+
+            await logoutUser();
+
+        } finally {
+
+            setUser(null);
+
+        }
+
     };
 
     return (
         <AuthContext.Provider
             value={{
                 user,
-                setUser,
                 loading,
                 login,
                 logout,
+                checkAuth,
             }}
         >
             {children}

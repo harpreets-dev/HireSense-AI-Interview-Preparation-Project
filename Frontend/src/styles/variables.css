@@ -1,0 +1,33 @@
+:root{
+
+    /* COLORS */
+
+    --primary:#2563eb;
+
+    --primary-dark:#1d4ed8;
+
+    --secondary:#6b7280;
+
+    --success:#16a34a;
+
+    --danger:#dc2626;
+
+    --background:#f5f7fb;
+
+    --card:#ffffff;
+
+    --border:#e5e7eb;
+
+    --text:#111827;
+
+    --text-light:#6b7280;
+
+    /* SHADOW */
+
+    --shadow:0 8px 25px rgba(0,0,0,.08);
+
+    /* BORDER RADIUS */
+
+    --radius:12px;
+
+}

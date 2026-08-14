@@ -1,0 +1,97 @@
+/* ===========================================
+   RESET
+=========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ===========================================
+   BODY
+=========================================== */
+
+body{
+
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+    background: var(--background);
+
+    color:#111827;
+
+    line-height:1.6;
+}
+
+/* ===========================================
+   LINKS
+=========================================== */
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+}
+
+/* ===========================================
+   LISTS
+=========================================== */
+
+ul{
+
+    list-style-position:inside;
+}
+
+/* ===========================================
+   IMAGES
+=========================================== */
+
+img{
+
+    max-width:100%;
+
+    display:block;
+}
+
+/* ===========================================
+   INPUTS
+=========================================== */
+
+input,
+textarea,
+button{
+
+    font-family:inherit;
+
+    font-size:15px;
+}
+
+input:focus,
+textarea:focus{
+
+    outline:none;
+
+    border-color:var(--primary);
+}
+
+/* ===========================================
+   SCROLLBAR
+=========================================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#bdbdbd;
+
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#999;
+}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "./pages.css";
 
 import Navbar from "../components/Navbar";
 import Loader from "../components/Loader";
@@ -90,6 +91,12 @@ function Dashboard() {
 
                     <h1>Generate AI Interview Report</h1>
 
+                    <p className="dashboard-subtitle">
+                        Upload your resume and job description to receive an
+                        AI-generated interview report with technical questions,
+                        behavioral questions, skill gaps, and a preparation plan.
+                    </p>
+
                     <form onSubmit={handleSubmit}>
 
                         <label>Upload Resume (PDF)</label>
@@ -141,9 +148,25 @@ function Dashboard() {
 
                     </form>
 
+                    <hr style={{ margin: "30px 0" }} />
+
+                    <h2>Previous Reports</h2>
+
+                    <p>
+                        View interview reports you've already generated.
+                    </p>
+
+                    <button
+                        className="btn-secondary"
+                        onClick={() => navigate("/reports")}
+                    >
+                        View Previous Reports
+                    </button>
+
                 </div>
 
             </div>
+
         </>
     );
 }
