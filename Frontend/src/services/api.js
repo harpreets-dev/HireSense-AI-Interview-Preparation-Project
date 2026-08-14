@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "https://hiresense-backend-vcol.onrender.com",
+    baseURL: "https://hiresense-backend-vcol.onrender.com/api",
     withCredentials: true,
 });
 
